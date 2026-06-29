@@ -1,0 +1,13 @@
+# Overlay for Stage 1: SFT
+# Run with: --config configs/base.yaml --config configs/sft.yaml
+
+train:
+  learning_rate: 2.0e-4
+  num_train_epochs: 1
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.1
+  logging_steps: 10
+  save_strategy: "no" # Save only at the end to save space
+
+paths:
+  output_dir: outputs/sft

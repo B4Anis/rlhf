@@ -1,0 +1,18 @@
+# envs
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# run artifacts (kept local; not committed)
+outputs/
+data_cache/
+wandb/
+*.safetensors
+*.bin
+
+# keep the resolved lock committed for reproducibility:
+!requirements.lock.txt
+
+.DS_Store
+.ipynb_checkpoints/

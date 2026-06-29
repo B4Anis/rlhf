@@ -1,0 +1,14 @@
+# Overlay for Stage 4: Evaluation
+# Run with: --config configs/base.yaml --config configs/eval.yaml
+
+datasets:
+  eval:
+    name: HuggingFaceH4/ultrafeedback_binarized
+    split: test_prefs
+    streaming: true
+    max_samples: 128
+
+eval:
+  max_new_tokens: 128
+  batch_size: 4
+  do_sample: false

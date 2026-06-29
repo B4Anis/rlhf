@@ -1,0 +1,53 @@
+# Shared defaults. Stage configs (sft.yaml, dpo.yaml, ...) overlay on top of this,
+# and `--set a.b=c` CLI overrides win last.
+
+seed: 42
+
+model:
+  # Single knob to scale up on a bigger GPU later (1.5B / 3B / 7B-Instruct).
+  name: Qwen/Qwen2.5-0.5B-Instruct
+  trust_remote_code: false   # Qwen2.5 ships in transformers; no remote code needed
+
+# 8GB tactic: 4-bit NF4 base for every model.
+quant:
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_use_double_quant: true
+  bnb_4bit_compute_dtype: auto   # auto -> bf16 on Ada (4060), else fp16
+
+# LoRA adapters only; never full fine-tune.
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+train:
+  max_seq_length: 512            # caps activation memory
+  per_device_batch_size: 1
+  gradient_accumulation_steps: 16
+  gradient_checkpointing: true
+  bf16: auto
+
+# Slow connection (condition 2): stream + take N. Never download the full corpus,
+# and never use split="train[:N]" (that still pulls every shard).
+datasets:
+  sft:
+    name: HuggingFaceH4/ultrachat_200k
+    split: train_sft
+    streaming: true
+    max_samples: 512
+  pref:
+    name: HuggingFaceH4/ultrafeedback_binarized
+    split: train_prefs
+    streaming: true
+    max_samples: 512
+
+paths:
+  output_dir: outputs
+  data_cache: data_cache        # streamed slices are saved here once, reused after
+
+wandb:
+  enabled: false
+  project: rlhf-4060
+  mode: offline

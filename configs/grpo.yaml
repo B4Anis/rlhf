@@ -1,0 +1,28 @@
+# Overlay for Stage 3b: GRPO (Group Relative Policy Optimization)
+# Run with: --config configs/base.yaml --config configs/grpo.yaml
+
+model:
+  adapter_path: outputs/sft
+
+reward_model:
+  adapter_path: outputs/reward
+
+train:
+  learning_rate: 5.0e-6
+  num_train_epochs: 1
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.1
+  logging_steps: 10
+  save_strategy: "no"
+  per_device_batch_size: 1
+  gradient_accumulation_steps: 8
+  max_seq_length: 512
+  max_prompt_length: 256
+  max_completion_length: 256
+
+grpo:
+  num_generations: 4
+  beta: 0.1
+
+paths:
+  output_dir: outputs/grpo

@@ -1,0 +1,13 @@
+# Optional conda path (Python 3.11). Default setup uses a venv on system Python;
+# use this only if you prefer conda:  make setup-conda
+#
+# All Python deps (incl. the cu124 torch wheel) come from requirements.txt so
+# there is a single source of truth for versions.
+name: rlhf-4060
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -r requirements.txt

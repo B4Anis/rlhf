@@ -1,0 +1,18 @@
+# Overlay for Stage 2: Reward Model
+# Run with: --config configs/base.yaml --config configs/reward.yaml
+
+train:
+  learning_rate: 5.0e-5
+  num_train_epochs: 1
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.1
+  logging_steps: 10
+  save_strategy: "no" # Save only at the end
+  # 8GB VRAM constraint: Reward model passes two sequences per batch item (chosen + rejected)
+  # effectively doubling activation memory. We reduce batch size / seq_len if needed.
+  per_device_batch_size: 1
+  gradient_accumulation_steps: 16
+  max_seq_length: 512
+
+paths:
+  output_dir: outputs/reward

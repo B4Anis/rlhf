@@ -1,0 +1,24 @@
+# Overlay for Stage 3: Preference Optimization (DPO)
+# Run with: --config configs/base.yaml --config configs/dpo.yaml
+
+model:
+  adapter_path: outputs/sft
+
+train:
+  learning_rate: 5.0e-6
+  num_train_epochs: 1
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.1
+  logging_steps: 10
+  save_strategy: "no"
+  # DPO requires both chosen and rejected forward passes on policy model.
+  # Since reference model implicitly disabled adapters, no extra memory overhead for ref model.
+  per_device_batch_size: 1
+  gradient_accumulation_steps: 16
+  max_seq_length: 512
+
+dpo:
+  beta: 0.1
+
+paths:
+  output_dir: outputs/dpo

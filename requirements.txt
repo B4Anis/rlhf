@@ -1,0 +1,35 @@
+# RLHF pipeline — curated direct dependencies (Python 3.11 or 3.12).
+#
+# Constraint-validated against each package's declared requirements on 2026-06-26.
+# The AUTHORITATIVE, fully-pinned graph is requirements.lock.txt, produced by
+# `make lock` (pip freeze) at first real install. Treat these as the intent;
+# treat the lock file as the reproducible source of truth.
+#
+# torch is fetched from the CUDA 12.4 wheel index. The +cu124 local tag forces
+# the GPU wheel and prevents pip from silently grabbing the CPU build off PyPI.
+# (Driver 592.27 advertises CUDA 13.1 = the *max* it supports; cu124 runtime is
+#  well within that. PyTorch bundles its own CUDA runtime, so no system toolkit.)
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+
+# --- HF / RLHF stack (the version-sensitive core) ---
+transformers==4.49.0
+trl==0.15.2
+peft==0.14.0
+accelerate==1.4.0
+datasets==3.3.2
+bitsandbytes==0.45.3
+tokenizers==0.21.0
+safetensors==0.5.2
+
+# Pin numpy <2 deliberately to avoid the numpy-2 ABI churn across the ML stack.
+numpy==1.26.4
+
+# --- ops / utils ---
+pyyaml==6.0.2
+sentencepiece==0.2.0
+protobuf==5.29.3
+einops==0.8.1
+wandb==0.19.6
+matplotlib==3.10.0
+scikit-learn==1.6.1
